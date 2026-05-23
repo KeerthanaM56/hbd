@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bharath 💙</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#000814,#001d3d,#003566);
+    font-family:Arial, sans-serif;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    z-index:10;
+}
+
+h1{
+    font-size:70px;
+    text-shadow:0 0 30px #66ccff;
+    animation:show 1.5s ease;
+}
+
+.balloon{
+    width:250px;
+    margin-top:30px;
+    cursor:pointer;
+    animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:scale(0);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.pop{
+    animation:pop 0.5s forwards;
+}
+
+@keyframes pop{
+    to{
+        transform:scale(2);
+        opacity:0;
+    }
+}
+
+.confetti{
+    position:absolute;
+    width:12px;
+    height:12px;
+    top:-20px;
+    animation:fall linear forwards;
+    border-radius:3px;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>HAPPY BIRTHDAY KUTTY PAIYAA 💙</h1>
+
+    <img
+    src="college.png"
+    class="balloon"
+    id="balloon"
+    >
+
+</div>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const music=document.getElementById("music");
+
+const savedTime=localStorage.getItem("musicTime");
+
+if(savedTime){
+    music.currentTime=savedTime;
+}
+
+music.play();
+
+setInterval(()=>{
+    localStorage.setItem("musicTime", music.currentTime);
+},1000);
+
+function createConfetti(){
+
+    for(let i=0;i<250;i++){
+
+        const confetti=document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left=Math.random()*100+"vw";
+
+        confetti.style.background=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        confetti.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+        confetti.style.width=
+        Math.random()*10+5+"px";
+
+        confetti.style.height=
+        Math.random()*10+5+"px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+    }
+}
+
+createConfetti();
+
+setInterval(createConfetti,4000);
+
+document.getElementById("balloon").addEventListener("click",()=>{
+
+    const pop=new Audio(
+    "https://www.soundjay.com/buttons/sounds/button-16.mp3"
+    );
+
+    pop.play();
+
+    const balloon=document.getElementById("balloon");
+
+    balloon.classList.add("pop");
+
+    setTimeout(()=>{
+
+        document.body.style.transition="1s";
+        document.body.style.opacity="0";
+
+        setTimeout(()=>{
+            window.location.href="final.html";
+        },1000);
+
+    },500);
+
+});
+
+</script>
+
+</body>
+</html>

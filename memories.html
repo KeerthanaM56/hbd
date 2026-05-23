@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories With KK 💙</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#000814,#001d3d,#003566,#00509d);
+    position:relative;
+}
+
+/* Stars */
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Title */
+
+.title{
+    position:absolute;
+    top:40px;
+    color:white;
+    font-size:55px;
+    text-shadow:0 0 20px #66ccff;
+    z-index:10;
+}
+
+/* Gallery */
+
+.gallery{
+    position:relative;
+    width:1200px;
+    height:700px;
+}
+
+/* Images */
+
+.pic{
+    position:absolute;
+    width:280px;
+    height:auto;
+    max-height:420px;
+    object-fit:contain;
+    background:white;
+    padding:8px;
+    border-radius:25px;
+    border:5px solid rgba(255,255,255,0.3);
+    box-shadow:0 0 30px rgba(102,204,255,0.5);
+    transition:0.5s;
+}
+
+.pic:hover{
+    transform:scale(1.05);
+}
+
+/* Left Image */
+
+.left{
+    left:70px;
+    top:280px;
+    transform:rotate(-10deg);
+}
+
+/* Center Image */
+
+.center{
+    left:430px;
+    top:200px;
+    width:340px;
+    z-index:5;
+}
+
+/* Right Image */
+
+.right{
+    right:70px;
+    top:280px;
+    transform:rotate(10deg);
+}
+
+/* Floating Animation */
+
+.float{
+    animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+/* Confetti */
+
+.confetti{
+    position:absolute;
+    width:12px;
+    height:12px;
+    top:-20px;
+    animation:fall linear forwards;
+    border-radius:3px;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* Footer */
+
+.footer{
+    position:absolute;
+    bottom:30px;
+    color:#cceeff;
+    font-size:24px;
+    text-shadow:0 0 10px #66ccff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="title">
+    💙 Beautiful Memories 💙
+</div>
+
+<div class="gallery">
+
+    <!-- LEFT IMAGE -->
+    <img src="img2.png"
+    class="pic left float">
+
+    <!-- CENTER IMAGE -->
+    <img src="img1.png"
+    class="pic center float">
+
+    <!-- RIGHT IMAGE -->
+    <img src="img3.png"
+    class="pic right float">
+
+</div>
+
+<div class="footer">
+    Our Memories ✨
+</div>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// Continue Music
+
+const music=document.getElementById("music");
+
+const savedTime=localStorage.getItem("musicTime");
+
+if(savedTime){
+    music.currentTime=savedTime;
+}
+
+music.play();
+
+// Stars
+
+const starsContainer=document.querySelector(".stars");
+
+for(let i=0;i<150;i++){
+
+    const star=document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+
+    starsContainer.appendChild(star);
+}
+
+// Confetti
+
+function createConfetti(){
+
+    for(let i=0;i<250;i++){
+
+        const confetti=document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left=Math.random()*100+"vw";
+
+        confetti.style.background=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        confetti.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+        confetti.style.width=
+        Math.random()*10+5+"px";
+
+        confetti.style.height=
+        Math.random()*10+5+"px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+    }
+}
+
+createConfetti();
+
+setInterval(createConfetti,4000);
+
+</script>
+
+</body>
+</html>

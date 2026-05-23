@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Surprise For Bharath 💙</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:40px 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#000814,#001d3d,#003566,#00509d);
+    position:relative;
+}
+
+/* Stars */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Main Card */
+
+.card{
+    width:85%;
+    max-width:850px;
+    padding:50px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    text-align:center;
+    color:white;
+    z-index:10;
+    box-shadow:0 0 40px rgba(102,204,255,0.4);
+    animation:showCard 2s ease;
+    margin:40px 0;
+}
+
+@keyframes showCard{
+    from{
+        opacity:0;
+        transform:translateY(50px) scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+h1{
+    font-size:75px;
+    margin-bottom:20px;
+    text-shadow:0 0 25px #66ccff;
+}
+
+/* Typing Message */
+
+.message{
+    font-size:28px;
+    line-height:1.8;
+    color:#d9f2ff;
+    white-space:pre-line;
+    margin-top:20px;
+}
+
+/* Glow Line */
+
+.line{
+    width:200px;
+    height:4px;
+    background:#66ccff;
+    margin:25px auto;
+    border-radius:10px;
+    box-shadow:0 0 20px #66ccff;
+}
+
+/* Button */
+
+.btn{
+    margin-top:35px;
+    padding:16px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:22px;
+    cursor:pointer;
+    background:#66ccff;
+    color:#001d3d;
+    font-weight:bold;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #66ccff;
+}
+
+/* Floating Balloons */
+
+.balloon{
+    position:fixed;
+    width:80px;
+    animation:floatUp linear infinite;
+    opacity:0.8;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* Confetti */
+
+.confetti{
+    position:fixed;
+    width:12px;
+    height:12px;
+    top:-20px;
+    animation:fall linear forwards;
+    border-radius:3px;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+.footer{
+    margin-top:35px;
+    font-size:22px;
+    color:#99ddff;
+    text-shadow:0 0 10px #66ccff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- Floating Balloons -->
+
+<img src="image.png"
+class="balloon"
+style="left:10%; animation-duration:12s;">
+
+<img src="image.png"
+class="balloon"
+style="left:80%; animation-duration:15s; width:100px;">
+
+<img src="image.png"
+class="balloon"
+style="left:50%; animation-duration:18s; width:70px;">
+
+<!-- Main Card -->
+
+<div class="card">
+
+    <h1>HBD Bharath 🎉</h1>
+
+    <div class="line"></div>
+
+    <div class="message" id="typing"></div>
+
+    <button class="btn"
+    onclick="window.location.href='memories.html'">
+        Our Memories 💙
+    </button>
+
+    <div class="footer">
+        Lets make more memories 💙✨
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// Music Continue
+
+const music=document.getElementById("music");
+
+const savedTime=localStorage.getItem("musicTime");
+
+if(savedTime){
+    music.currentTime=savedTime;
+}
+
+music.play();
+
+// Stars
+
+const starsContainer=document.querySelector(".stars");
+
+for(let i=0;i<150;i++){
+
+    const star=document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+
+    starsContainer.appendChild(star);
+}
+
+// Typing Effect
+
+const text = `Hi Bharath,
+Wish you a Happy Birthday🎂
+oru 4 years ha oru nalla friendship clg bus la dhan start pannom  
+it all started from a hi to hours of talking.
+summa oru bet kaga nee tara start panna chocolate still its continous,
+bus la seatku seat chocolate nee ennaku thanadha it was nice.
+and really sry na last day unkaga chocolate tharanum nu v2la edhuthu vachan but forget,
+sure ha next meet pannu podhu tharan.
+marakama treat thandhuru, gpay story ellam not acceptable okva.
+unna Bharath nu call panna start pannan aprom bro,anna,thambi,jii, aprom final ha kutty paiyaa 
+unnaku adhu dhan ana crt nu enna feel achi.
+many people said ur good, nanum adha accept pandran nee gentle man dhan.
+unnaku edhu just oru day va irukalam but its ur birthday.
+so un fullest ha enjoy pannu. toxic and negative people ha avoid pannu.
+aprom negative ha pesaratha kuda avoid pannu okva
+enjoy ur day and your live.
+something big is waiting for u.
+`;
+
+let i=0;
+
+function typing(){
+
+    if(i < text.length){
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,40);
+    }
+}
+
+typing();
+
+// Confetti
+
+function createConfetti(){
+
+    for(let i=0;i<250;i++){
+
+        const confetti=document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left=Math.random()*100+"vw";
+
+        confetti.style.background=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        confetti.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+        confetti.style.width=
+        Math.random()*10+5+"px";
+
+        confetti.style.height=
+        Math.random()*10+5+"px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+    }
+}
+
+createConfetti();
+
+setInterval(createConfetti,4000);
+
+</script>
+
+</body>
+</html>
